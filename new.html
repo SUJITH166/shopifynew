@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="mystyle.css" />
+  </head>
+  <body>
+    <div class="track-section" id="order-tracking-{{ block.id }}">
+      <!-- <h2 class="track-title" style="color: {{ block.settings.title_color }};">{{ block.settings.title }}</h2> -->
+      <div class="track-form">
+        <select id="order-select-{{ block.id }}" class="track-input">
+          <option>Select your order</option>
+
+          <option value="{{ order.id }}">
+            {{ order.name }} - {{ order.created_at | date: "%b %d, %Y" }}
+          </option>
+        </select>
+
+         <div class="or-divider">or</div>
+        <input
+          id="order-id-input-{{ block.id }}"
+          type="text"
+          class="track-input"
+          placeholder="Enter your Order ID"
+          maxlength="32"
+        />
+        <button id="track-order-btn-{{ block.id }}" class="track-btn">
+          <!-- {{ block.settings.button_label }} -->
+          SUBMIT
+        </button>
+      </div>
+      <div id="track-response-{{ block.id }}" class="track-response"></div>
+      <!-- code here -->
+      <!-- Tracking card start -->
+      <div class="container-track">
+        <div class="tracking-card-head">
+          <div class="p-4 text-center text-white text-lg bg-dark rounded-top">
+            <span class="text-uppercase">Tracking Order No - </span
+            ><span class="text-medium">34VB5540K83</span>
+          </div>
+        </div>
+        <!-- track body -->
+        <div class="tracking-card-body">
+          <div class="tracking" id="tracking">
+            
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
